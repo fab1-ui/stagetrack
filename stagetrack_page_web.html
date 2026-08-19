@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StageTrack — Gestion des rapports de stage</title>
+<style>
+:root{--blue:#2563eb;--dark:#111827;--bg:#f5f7fb;--text:#172033;--muted:#64748b;--border:#e5eaf1;--green:#16835a;--orange:#b7791f;--red:#dc3d4b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.app{display:flex;min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:var(--dark);color:#dbe4f0;padding:24px 16px;display:flex;flex-direction:column;z-index:5}
+.logo{display:flex;align-items:center;gap:11px;margin:3px 8px 40px}.logo-icon{width:42px;height:42px;border-radius:12px;background:var(--blue);display:grid;place-items:center;color:white;font-weight:900}.logo strong{display:block;color:white;font-size:17px}.logo small{color:#91a0b5}.nav{display:grid;gap:7px}.nav a{color:#aebbd0;text-decoration:none;padding:13px;border-radius:9px;font-size:14px}.nav a:hover,.nav a.active{background:#1d2a40;color:#fff}.side-foot{margin-top:auto;color:#718096;font-size:12px;line-height:1.7}
+main{margin-left:250px;width:calc(100% - 250px);padding:28px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.eyebrow{margin:0 0 5px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.3px}.top h1{margin:0;font-size:25px}.user{display:flex;align-items:center;gap:10px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:white;font-weight:800}.user small{display:block;color:var(--muted)}
+.hero{background:linear-gradient(120deg,#1d4ed8,#2563eb);border-radius:16px;padding:30px;color:white;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.hero h2{margin:10px 0 6px;font-size:25px}.hero p{margin:0;color:#dbeafe}.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#eaf1ff;color:var(--blue);font-size:12px;font-weight:800}.hero .badge{background:#ffffff25;color:#fff}.btn{border:0;border-radius:9px;padding:11px 17px;font-weight:750;cursor:pointer}.primary{background:var(--blue);color:white}.hero .primary{background:white;color:#1d4ed8}.secondary{background:#eef2f7;color:#334155}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}.stat,.card{background:white;border:1px solid var(--border);border-radius:13px}.stat{padding:20px}.stat span,.stat small{color:var(--muted);font-size:13px}.stat span,.stat small{display:block}.stat strong{font-size:30px;display:block;margin:7px 0}.green{color:var(--green)!important}.orange{color:var(--orange)!important}.red{color:var(--red)!important}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}.card{padding:22px}.card-head{display:flex;justify-content:space-between}.card h3{margin:0 0 5px}.muted{margin:0;color:var(--muted);font-size:13px}.progress{margin-top:20px}.prow{display:grid;grid-template-columns:95px 1fr 45px;gap:13px;align-items:center;margin:19px 0;font-size:13px}.bar{height:8px;background:#edf1f6;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:20px}.deadline{display:flex;gap:14px;align-items:center;padding:25px 0}.cal{font-size:30px}.deadline b,.deadline span{display:block}.deadline span{color:var(--muted);font-size:13px;margin-top:4px}.full{width:100%}
+section{scroll-margin-top:20px;margin-bottom:42px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.section-title h2{margin:0 0 5px}.table-card{padding:0;overflow:hidden}.filters{padding:16px;display:flex;gap:10px;border-bottom:1px solid var(--border)}input,select,textarea{width:100%;border:1px solid #d9e0e9;border-radius:8px;padding:11px;outline:none;background:#fff}input:focus,select:focus,textarea:focus{border-color:#7da4ff}.filters input{flex:1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:15px 18px;border-bottom:1px solid #edf0f4;font-size:13px}th{color:var(--muted);background:#fafbfc}.status{padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}.valid{background:#e7f7ef;color:var(--green)}.pending{background:#fff4dc;color:var(--orange)}.late{background:#ffe9eb;color:var(--red)}.link{border:0;background:none;color:var(--blue);cursor:pointer}
+.form-card{max-width:900px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:grid;gap:7px;font-size:13px;font-weight:700}.wide{grid-column:1/-1}.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.profile-card{display:flex;align-items:center;gap:20px;max-width:650px}.big-avatar{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;background:var(--blue);color:white;font-size:24px;font-weight:900}
+.modal{position:fixed;inset:0;background:#11182799;display:none;place-items:center;padding:20px;z-index:20}.modal.show{display:grid}.modal-box{position:relative;background:white;border-radius:15px;padding:28px;width:min(480px,100%)}.close{position:absolute;right:14px;top:9px;border:0;background:none;font-size:28px;color:#64748b;cursor:pointer}.modal-box form{display:grid;gap:15px}.modal-box h2{margin-top:0}
+@media(max-width:950px){.sidebar{width:75px}.logo div,.nav a span,.side-foot{display:none}.nav a{font-size:0;text-align:center}.nav a:first-letter{font-size:18px}main{margin-left:75px;width:calc(100% - 75px);padding:22px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:600px){.sidebar{display:none}main{margin:0;width:100%;padding:15px}.hero{display:block}.hero .btn{margin-top:20px}.stats,.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}.top .user{display:none}.top h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo"><div class="logo-icon">ST</div><div><strong>StageTrack</strong><small>Suivi des rapports</small></div></div>
+<nav class="nav">
+<a class="active" href="#dashboard">📊 <span>Tableau de bord</span></a>
+<a href="#rapports">📄 <span>Rapports</span></a>
+<a href="#depot">⬆️ <span>Déposer un rapport</span></a>
+<a href="#stagiaire">👥 <span>Stagiaire</span></a>
+<a href="#parametres">⚙️ <span>Paramètres</span></a>
+</nav>
+<div class="side-foot">Version 1.0<br>HTML • CSS • JavaScript</div>
+</aside>
+
+<main>
+<header class="top">
+<div><p class="eyebrow">PLATEFORME DE SUIVI</p><h1>Gestion des dépôts hebdomadaires</h1></div>
+<div class="user"><div class="avatar">FA</div><div><b>Fatoumata</b><small>Stagiaire</small></div></div>
+</header>
+
+<section id="dashboard">
+<div class="hero"><div><span class="badge">Semaine 3</span><h2>Bonjour, bienvenue 👋</h2><p>Suivez vos dépôts hebdomadaires et gardez vos rapports à jour.</p></div><button class="btn primary" onclick="openModal()">+ Nouveau dépôt</button></div>
+<div class="stats">
+<div class="stat"><span>Rapports déposés</span><strong id="total">0</strong><small>Cette période</small></div>
+<div class="stat"><span>Validés</span><strong id="validated">0</strong><small class="green">✓ À jour</small></div>
+<div class="stat"><span>En attente</span><strong id="pending">0</strong><small class="orange">● À vérifier</small></div>
+<div class="stat"><span>En retard</span><strong id="late">0</strong><small class="red">! Action requise</small></div>
+</div>
+<div class="grid">
+<div class="card"><div class="card-head"><div><h3>Progression des dépôts</h3><p class="muted">Suivi semaine par semaine</p></div></div><div id="progress" class="progress"></div></div>
+<div class="card"><h3>Prochain dépôt</h3><p class="muted">Respectez votre calendrier</p><div class="deadline"><div class="cal">📅</div><div><b>Vendredi 21 août 2026</b><span>Rapport de la semaine 3</span></div></div><button class="btn secondary full" onclick="openModal()">Déposer maintenant</button></div>
+</div>
+</section>
+
+<section id="rapports">
+<div class="section-title"><div><h2>Mes rapports</h2><p class="muted">Historique de vos dépôts hebdomadaires</p></div><button class="btn primary" onclick="openModal()">+ Déposer</button></div>
+<div class="card table-card"><div class="filters"><input id="search" placeholder="🔎 Rechercher un rapport..." oninput="render()"><select id="filter" onchange="render()"><option value="">Tous les statuts</option><option>Validé</option><option>En attente</option><option>En retard</option></select></div><div class="table-wrap"><table><thead><tr><th>Semaine</th><th>Titre</th><th>Date</th><th>Statut</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+</section>
+
+<section id="depot">
+<div class="section-title"><div><h2>Déposer un rapport</h2><p class="muted">Ajoutez les informations de votre rapport hebdomadaire.</p></div></div>
+<div class="card form-card"><form id="form"><div class="form-grid">
+<label class="field">Semaine<select id="week"><option>Semaine 1</option><option>Semaine 2</option><option>Semaine 3</option><option>Semaine 4</option></select></label>
+<label class="field">Titre du rapport<input id="title" required placeholder="Ex. Rapport hebdomadaire — Développement web"></label>
+<label class="field wide">Résumé<textarea id="summary" rows="5" placeholder="Décrivez brièvement les travaux réalisés..."></textarea></label>
+<label class="field wide">Fichier du rapport<input id="file" type="file" accept=".pdf,.doc,.docx"></label>
+</div><div class="actions"><button type="reset" class="btn secondary">Annuler</button><button class="btn primary">Déposer le rapport</button></div></form></div>
+</section>
+
+<section id="stagiaire"><div class="section-title"><div><h2>Stagiaire</h2><p class="muted">Informations du profil connecté</p></div></div><div class="card profile-card"><div class="big-avatar">FA</div><div><h3>Fatoumata</h3><p class="muted">Étudiante en Licence 3 — Informatique</p><br><span class="badge">Stage en cours</span></div></div></section>
+<section id="parametres"><div class="section-title"><div><h2>Paramètres</h2><p class="muted">Préférences de la plateforme</p></div></div><div class="card"><label class="field">Notifications de rappel<select><option>Activées</option><option>Désactivées</option></select></label></div></section>
+</main>
+</div>
+
+<div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><h2>Nouveau dépôt</h2><p class="muted">Enregistrez rapidement votre rapport.</p><form id="quickForm"><label class="field">Semaine<select id="qweek"><option>Semaine 1</option><option>Semaine 2</option><option>Semaine 3</option><option>Semaine 4</option></select></label><label class="field">Titre<input id="qtitle" required placeholder="Titre du rapport"></label><label class="field">Fichier<input id="qfile" type="file" accept=".pdf,.doc,.docx"></label><button class="btn primary full">Enregistrer le dépôt</button></form></div></div>
+
+<script>
+let reports=JSON.parse(localStorage.getItem("stageReportsV2")||"null")||[
+{week:"Semaine 1",title:"Installation et prise de connaissance",date:"07/08/2026",status:"Validé"},
+{week:"Semaine 2",title:"Développement de l'interface web",date:"14/08/2026",status:"Validé"},
+{week:"Semaine 3",title:"Suivi du projet web",date:"—",status:"En attente"}
+];
+function save(){localStorage.setItem("stageReportsV2",JSON.stringify(reports))}
+function tag(s){let c=s==="Validé"?"valid":s==="En retard"?"late":"pending";return '<span class="status '+c+'">'+s+'</span>'}
+function render(){
+let q=(document.getElementById("search").value||"").toLowerCase(),f=document.getElementById("filter").value;
+let list=reports.filter(r=>(!q||r.title.toLowerCase().includes(q)||r.week.toLowerCase().includes(q))&&(!f||r.status===f));
+document.getElementById("rows").innerHTML=list.map((r,i)=>'<tr><td><b>'+r.week+'</b></td><td>'+r.title+'</td><td>'+r.date+'</td><td>'+tag(r.status)+'</td><td><button class="link" onclick="details('+reports.indexOf(r)+')">Voir</button></td></tr>').join("")||'<tr><td colspan="5">Aucun rapport trouvé.</td></tr>';
+document.getElementById("total").textContent=reports.length;
+document.getElementById("validated").textContent=reports.filter(r=>r.status==="Validé").length;
+document.getElementById("pending").textContent=reports.filter(r=>r.status==="En attente").length;
+document.getElementById("late").textContent=reports.filter(r=>r.status==="En retard").length;
+document.getElementById("progress").innerHTML=[1,2,3,4].map(n=>{let r=reports.find(x=>x.week==="Semaine "+n);let p=r?(r.status==="Validé"?100:r.status==="En retard"?35:60):0;return '<div class="prow"><span>Semaine '+n+'</span><div class="bar"><i style="width:'+p+'%"></i></div><b>'+p+'%</b></div>'}).join("")
+}
+function details(i){alert("Rapport : "+reports[i].title+"\\nStatut : "+reports[i].status+"\\nDate : "+reports[i].date)}
+function openModal(){document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();let file=document.getElementById("file").files[0];reports.push({week:week.value,title:title.value,date:new Date().toLocaleDateString("fr-FR"),status:"En attente",file:file?.name||""});save();e.target.reset();render();alert("Rapport déposé avec succès.");location.hash="rapports"})
+document.getElementById("quickForm").addEventListener("submit",e=>{e.preventDefault();let file=qfile.files[0];reports.push({week:qweek.value,title:qtitle.value,date:new Date().toLocaleDateString("fr-FR"),status:"En attente",file:file?.name||""});save();e.target.reset();closeModal();render();alert("Dépôt enregistré avec succès.");location.hash="rapports"})
+window.addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});render();
+</script>
+</body>
+</html>
